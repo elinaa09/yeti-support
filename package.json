@@ -4,18 +4,19 @@
   "description": "",
   "main": "support.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "start": "node support.js",
+  "test": "echo \"Error: no test specified\" && exit 1"
+},
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/elinaa09/yeti-supporter.git"
+    "url": "git+https://github.com/elinaa09/yeti-support.git"
   },
   "keywords": [],
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/elinaa09/yeti-supporter/issues"
+    "url": "https://github.com/elinaa09/yeti-support/issues"
   },
-  "homepage": "https://github.com/elinaa09/yeti-supporter#readme",
+  "homepage": "https://github.com/elinaa09/yeti-support#readme",
   "dependencies": {
     "@slack/bolt": "^5.2.0",
     "dotenv": "^18.0.10"
