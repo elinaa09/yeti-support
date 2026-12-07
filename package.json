@@ -1,0 +1,22 @@
+{
+  "name": "yeti-support",
+  "version": "1.0.0",
+  "description": "",
+  "main": "support.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elinaa09/yeti-supporter.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/elinaa09/yeti-supporter/issues"
+  },
+  "homepage": "https://github.com/elinaa09/yeti-supporter#readme",
+  "dependencies": {
+    "@slack/bolt": "^5.2.0"
+  }
+}
