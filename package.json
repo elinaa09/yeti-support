@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/elinaa09/yeti-supporter#readme",
   "dependencies": {
-    "@slack/bolt": "^5.2.0"
+    "@slack/bolt": "^5.2.0",
+    "dotenv": "^18.0.10"
   }
 }
