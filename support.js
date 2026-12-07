@@ -10,7 +10,7 @@ const app = new App({
 
 
 const HELP_CHANNEL = process.env.SLACK_CHANNEL_ID;
-const ALLOWED_USERS = ["D0ARMKY8GAZ", "D0C7K08MRMF"]; 
+const ALLOWED_USERS = ["U0AS3UCTVKK", "U0ANSBEJBC7"]; 
 const FAQ_LINK = "https://hackclub.enterprise.slack.com/docs/T0266FRGM/F0CKCV7K78X"; 
 
 
@@ -29,7 +29,7 @@ app.message(async ({ message, client }) => {
         type: "section",
         text: {
           type: "mrkdwn",
-          text: `someone should be along to help you soon but in the meantime i suggest you read the faq <${FAQ_LINK}|here> to make sure your question hasn't already been answered. if it has been, please hit the button below to mark it as resolved :D`,
+          text: `someone should be along to help you soon but in the meantime i suggest you read the faq <${FAQ_LINK}|here> to make sure your question hasn't already been answered. if it has been. :D`,
         },
       },
       {
@@ -50,9 +50,10 @@ app.message(async ({ message, client }) => {
     });
 });
 
-//  When someone clicks the button, check if they're allowed to mark it as resolved
+// check if they're allowed to mark it as resolved
 app.action("mark_resolved", async ({ body, ack, client }) => {
     await ack();
+    console.log("Clicked by:", body.user.id);
 
     // for not allowed
     if (!ALLOWED_USERS.includes(body.user.id)) {
