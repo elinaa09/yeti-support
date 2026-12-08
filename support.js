@@ -43,6 +43,7 @@ app.message(async ({ message, client }) => {
                 },
                 style: "primary",
                 action_id: "mark_resolved",
+                value: message.user,
             },
         ],
         },
@@ -56,12 +57,17 @@ app.action("mark_resolved", async ({ body, ack, client }) => {
     console.log("Clicked by:", body.user.id);
 
     // for not allowed
-    if (!ALLOWED_USERS.includes(body.user.id)) {
+const askerId = body.actions[0].value;   
+
+const isHelper = ALLOWED_USERS.includes(body.user.id);
+const isAsker = body.user.id === askerId;
+
+if (!isHelper && !isAsker) {
         await client.chat.postEphemeral({
             channel: body.channel.id,
             user: body.user.id,
             thread_ts: body.message.thread_ts,
-            text: "Sorry, only the helpers can mark this as solved.",
+            text: "Sorry, only the helpers  can mark this as solved or the asker can mark this as solved.",
         });
         return;
     }
