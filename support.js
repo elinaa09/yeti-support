@@ -17,8 +17,8 @@ const FAQ_LINK = "https://hackclub.enterprise.slack.com/docs/T0266FRGM/F0CKCV7K7
 //reply in a thread with the button
 app.message(async ({ message, client }) => {
   if (message.channel !== HELP_CHANNEL) return;      // only the help channel
-    if (message.subtype || message.bot_id) return; // ignore bots and edits
-  if (message.thread_ts) return;                 // ignore replies inside threads
+    if (message.subtype || message.bot_id) return; //this  ignore bots and edits
+  if (message.thread_ts) return;                    // this willignore replies inside threads
 
   await client.chat.postMessage({
     channel: message.channel,
@@ -29,7 +29,7 @@ app.message(async ({ message, client }) => {
         type: "section",
         text: {
           type: "mrkdwn",
-          text: `someone should be along to help you soon but in the meantime i suggest you read the faq <${FAQ_LINK}|here> to make sure your question hasn't already been answered. if it has been. :D`,
+          text: `someone should be along to help you soon but in the meantime i suggest you read the faq <${FAQ_LINK}|here> to make sure your question hasn't already been answered :D`,
         },
       },
       {
@@ -50,7 +50,7 @@ app.message(async ({ message, client }) => {
     });
 });
 
-// check if they're allowed to mark it as resolved
+// this check if they're allowed to mark it as resolved
 app.action("mark_resolved", async ({ body, ack, client }) => {
     await ack();
     console.log("Clicked by:", body.user.id);
